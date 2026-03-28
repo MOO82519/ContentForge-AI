@@ -127,7 +127,9 @@ export async function splitScriptIntoStoryboard(script: string): Promise<Storybo
         },
       },
     });
-    return JSON.parse(response.text || "[]");
+      const results = JSON.parse(response.text || "[]");
+      const sources = extractSources(response);
+      return results.map((r: any) => ({ ...r, sources }));
   });
 }
 
@@ -156,7 +158,9 @@ export async function generateViralHooks(concept: VideoConcept): Promise<{hook: 
         },
       },
     });
-    return JSON.parse(response.text || "[]");
+      const results = JSON.parse(response.text || "[]");
+      const sources = extractSources(response);
+      return results.map((r: any) => ({ ...r, sources }));
   });
 }
 
@@ -262,7 +266,9 @@ export async function generateStrategy(niche: string, platform: string): Promise
         },
       },
     });
-    return JSON.parse(response.text || "{}");
+    const result = JSON.parse(response.text || "{}");
+    result.sources = extractSources(response);
+    return result;
   });
 }
 
