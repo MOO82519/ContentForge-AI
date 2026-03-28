@@ -20,14 +20,6 @@ import {
   compileVideoWithVeo
 } from './geminiService';
 
-// --- Global Types Extensions ---
-declare global {
-  // Use the pre-defined AIStudio type to avoid conflicts and modifier mismatches
-  interface Window {
-    readonly aistudio: AIStudio;
-  }
-}
-
 // --- Shared Components ---
 const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
   <div className="mb-8 animate-fade">
