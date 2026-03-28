@@ -21,6 +21,11 @@ import {
 } from './geminiService';
 
 // --- Global Types Extensions ---
+interface AIStudio {
+  hasSelectedApiKey(): Promise<boolean>;
+  openSelectKey(): Promise<void>;
+}
+
 declare global {
   // Use the pre-defined AIStudio type to avoid conflicts and modifier mismatches
   interface Window {
