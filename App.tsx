@@ -350,6 +350,44 @@ const App: React.FC = () => {
                     )}
                   </button>
                 ))}
+
+                {sidebarTab === 'hooks' && (
+                  <div className="space-y-4">
+                    {!activeConcept ? (
+                      <div className="glass-card p-6 rounded-[2rem] border border-white/5 text-center">
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Select a concept to generate viral hooks</p>
+                      </div>
+                    ) : (
+                      <>
+                        <button
+                          onClick={async () => {
+                            if (!activeConcept) return;
+                            setHooksLoading(true);
+                            setErrorMessage(null);
+                            try {
+                              const hooks = await generateViralHooks(activeConcept);
+                              setViralHooks(hooks);
+                            } catch (e: any) {
+                              setErrorMessage(e.message || "Hook generator offline.");
+                            } finally {
+                              setHooksLoading(false);
+                            }
+                          }}
+                          disabled={hooksLoading}
+                          className="w-full py-4 bg-cyan-600/10 hover:bg-cyan-600 hover:text-white rounded-2xl text-[11px] font-black text-cyan-500 uppercase transition-all border border-cyan-500/20 disabled:opacity-30"
+                        >
+                          {hooksLoading ? "GENERATING..." : "⚡ Generate Viral Hooks"}
+                        </button>
+                        {viralHooks.map((h, i) => (
+                          <div key={i} className="glass-card p-6 rounded-[2rem] border border-white/5 space-y-3">
+                            <p className="text-xs font-bold text-cyan-400 leading-tight">{h.hook}</p>
+                            <p className="text-[9px] text-slate-500 leading-relaxed italic">{h.reason}</p>
+                          </div>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="xl:col-span-9 h-full flex flex-col">
@@ -414,6 +452,22 @@ const App: React.FC = () => {
                 </div>
               ))}
             </div>
+            {/* Display Strategy Grounding Sources */}
+            {strategy.sources && strategy.sources.length > 0 && (
+              <div className="glass p-8 rounded-[3rem] border border-white/5 animate-fade">
+                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                  Strategy Intelligence Sources
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {strategy.sources.map((s, i) => (
+                    <a key={i} href={s.uri} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 bg-blue-500/5 border border-blue-500/10 rounded-xl text-[9px] font-bold text-blue-400 hover:bg-blue-500/10 transition-colors truncate max-w-[200px]">
+                      {s.title}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </main>

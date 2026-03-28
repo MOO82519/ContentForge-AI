@@ -40,6 +40,7 @@ export interface StoryboardScene {
   visualPrompt: string;
   imageUrl?: string;
   duration: number;
+  sources?: GroundingSource[];
 }
 
 export interface StrategyPlan {
@@ -48,6 +49,7 @@ export interface StrategyPlan {
     phase: string;
     focus: string[];
   }[];
+  sources?: GroundingSource[];
 }
 
 export interface NicheAnalysis {
