@@ -3,6 +3,7 @@ import { NicheAnalysis, StrategyPlan, VideoConcept, StoryboardScene, GroundingSo
 
 /**
  * Enhanced retry logic with exponential backoff and jitter for rate-limited requests.
+ * Provides robust error handling for API calls including rate limits and resource exhaustion.
  */
 async function withRetry<T>(fn: () => Promise<T>, retries = 3, baseDelay = 3000): Promise<T> {
   try {
@@ -13,9 +14,13 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 3, baseDelay = 3000)
     const isBusy = status === 429 || message.includes("429") || message.includes("quota") || message.includes("resource_exhausted");
     
     if (isBusy && retries > 0) {
-      const delay = baseDelay * (4 - retries);
+      // Exponential backoff with jitter for better distribution
+      const exponentialDelay = baseDelay * Math.pow(2, 3 - retries);
       const jitter = Math.random() * 1000;
-      await new Promise(resolve => setTimeout(resolve, delay + jitter));
+      const totalDelay = exponentialDelay + jitter;
+      
+      console.log(`Rate limit detected. Retrying in ${Math.round(totalDelay)}ms... (${retries} retries left)`);
+      await new Promise(resolve => setTimeout(resolve, totalDelay));
       return withRetry(fn, retries - 1, baseDelay);
     }
 

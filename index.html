@@ -39,21 +39,24 @@
       }
       
       .glass {
-        background: rgba(15, 23, 42, 0.8);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       }
       
       .glass-card {
-        background: rgba(30, 41, 59, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.03);
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
       }
       .glass-card:hover {
-        background: rgba(30, 41, 59, 0.5);
-        border-color: rgba(37, 99, 235, 0.2);
-        transform: translateY(-2px);
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(37, 99, 235, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
       }
 
       .active-nav {
