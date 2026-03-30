@@ -21,3 +21,9 @@ export const WORKFLOW = [
 
 export const PLATFORMS = ['YouTube', 'Facebook', 'Both'];
 export const FREQUENCIES = ['1x/week', '3x/week', 'Daily'];
+
+export const SOCIAL_MEDIA_LINKS = {
+  instagram: 'https://www.instagram.com/mogad85?igsh=MXVkN3lzNzJjMzJ6Mw%3D%3D&utm_source=qr',
+  facebook: 'https://www.facebook.com/share/1BHKzmZZji/?mibextid=wwXIfr',
+  tiktok: 'https://www.tiktok.com/@mogad85?_r=1&_t=ZS-956f869ZyOP'
+};

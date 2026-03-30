@@ -1,24 +1,25 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { 
-  ViewState, 
-  UserChannelInfo, 
-  NicheAnalysis, 
-  StrategyPlan, 
+import {
+  ViewState,
+  UserChannelInfo,
+  NicheAnalysis,
+  StrategyPlan,
   VideoConcept,
   StoryboardScene
 } from './types';
 import { NICHES, WORKFLOW } from './constants';
-import { 
-  analyzeNiche, 
-  generateStrategy, 
-  generateVideoConcepts, 
-  generateScript, 
+import {
+  analyzeNiche,
+  generateStrategy,
+  generateVideoConcepts,
+  generateScript,
   splitScriptIntoStoryboard,
   generateImageForScene,
   generateVoiceover,
   generateViralHooks,
   compileVideoWithVeo
 } from './geminiService';
+import { SocialMediaPanel } from './SocialMediaPanel';
 
 // --- Global Types Extensions ---
 declare global {
@@ -222,9 +223,10 @@ const App: React.FC = () => {
         
         <nav className="flex-1 px-4 space-y-2 mt-6">
           {[
-            { id: ViewState.Dashboard, label: 'Empire Feed', icon: '📊' }, 
-            { id: ViewState.Strategy, label: '90D Roadmap', icon: '🎯' }, 
-            { id: ViewState.Creator, label: 'Studio Ops', icon: '🎬' }, 
+            { id: ViewState.Dashboard, label: 'Empire Feed', icon: '📊' },
+            { id: ViewState.Strategy, label: '90D Roadmap', icon: '🎯' },
+            { id: ViewState.Creator, label: 'Studio Ops', icon: '🎬' },
+            { id: ViewState.SocialMedia, label: 'Social Hub', icon: '🌐' },
             { id: ViewState.Monetization, label: 'Revenue Hub', icon: '💎' }
           ].map(item => (
             <button key={item.id} onClick={() => { setView(item.id); setIsSidebarOpen(false); }} className={`w-full flex items-center space-x-5 px-5 py-4 rounded-[1.5rem] transition-all duration-300 ${view === item.id ? 'active-nav text-white' : 'text-slate-500 hover:bg-white/5 hover:text-slate-300'}`}>
@@ -414,6 +416,17 @@ const App: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {view === ViewState.SocialMedia && (
+          <div className="max-w-7xl mx-auto animate-fade">
+            <SectionHeader title="SOCIAL MEDIA HUB" subtitle="Multi-Platform Publishing & Analytics" />
+            <SocialMediaPanel
+              videoTitle={activeConcept?.title}
+              videoScript={activeScript || undefined}
+              videoUrl={undefined}
+            />
           </div>
         )}
       </main>

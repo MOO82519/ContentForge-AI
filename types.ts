@@ -71,4 +71,5 @@ export enum ViewState {
   Strategy = 'strategy',
   Creator = 'creator',
   Monetization = 'monetization',
+  SocialMedia = 'social',
 }
