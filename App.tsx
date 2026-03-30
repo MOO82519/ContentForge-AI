@@ -19,6 +19,7 @@ import {
   generateViralHooks,
   compileVideoWithVeo
 } from './geminiService';
+import SocialMediaLinks from './SocialMediaLinks';
 
 // --- Global Types Extensions ---
 declare global {
@@ -234,11 +235,12 @@ const App: React.FC = () => {
           ))}
         </nav>
         
-        <div className="p-8 border-t border-white/5 bg-slate-900/30">
+        <div className="p-8 border-t border-white/5 bg-slate-900/30 space-y-6">
           <div className="p-4 rounded-2xl bg-blue-600/5 border border-blue-500/10">
             <span className="text-[9px] font-black uppercase text-blue-500/60 tracking-widest">Active Cluster</span>
             <p className="font-bold text-white text-xs truncate mt-2">{userInfo.niche}</p>
           </div>
+          <SocialMediaLinks />
         </div>
       </aside>
 
@@ -319,6 +321,10 @@ const App: React.FC = () => {
                       <span className="group-hover:text-blue-400 transition-colors italic">{t}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-10 pt-10 border-t border-white/5">
+                  <SocialMediaLinks />
                 </div>
               </div>
             </div>
