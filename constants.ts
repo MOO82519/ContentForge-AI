@@ -19,5 +19,11 @@ export const WORKFLOW = [
   { day: 'Sunday', task: 'Batch planning + Skill improvement' },
 ];
 
-export const PLATFORMS = ['YouTube', 'Facebook', 'Both'];
+export const PLATFORMS = ['YouTube', 'Facebook', 'Instagram', 'TikTok', 'All'];
 export const FREQUENCIES = ['1x/week', '3x/week', 'Daily'];
+
+export const SOCIAL_ACCOUNTS = {
+  instagram: 'https://www.instagram.com/mogad85',
+  facebook: 'https://www.facebook.com/share/1BHKzmZZji/',
+  tiktok: 'https://www.tiktok.com/@mogad85'
+};

@@ -1,9 +1,14 @@
 
 export interface UserChannelInfo {
   niche: string;
-  platform: 'YouTube' | 'Facebook' | 'Both';
+  platform: 'YouTube' | 'Facebook' | 'Instagram' | 'TikTok' | 'All';
   frequency: string;
   onboardingComplete: boolean;
+  socialAccounts: {
+    instagram?: string;
+    facebook?: string;
+    tiktok?: string;
+  };
 }
 
 export interface ProgressStats {
@@ -15,6 +20,14 @@ export interface ProgressStats {
     followers: number;
     viewMinutes: number;
   };
+  instagram: {
+    followers: number;
+    engagementRate: number;
+  };
+  tiktok: {
+    followers: number;
+    videoViews: number;
+  };
 }
 
 export interface VideoConcept {
@@ -22,6 +35,7 @@ export interface VideoConcept {
   hook: string;
   structure: string;
   visualDirection: string;
+  platformNotes?: string;
   seo: {
     description: string;
     tags: string[];

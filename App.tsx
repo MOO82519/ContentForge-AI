@@ -7,7 +7,7 @@ import {
   VideoConcept,
   StoryboardScene
 } from './types';
-import { NICHES, WORKFLOW } from './constants';
+import { NICHES, WORKFLOW, SOCIAL_ACCOUNTS, PLATFORMS } from './constants';
 import { 
   analyzeNiche, 
   generateStrategy, 
@@ -72,7 +72,13 @@ const App: React.FC = () => {
   // Persistence States
   const [userInfo, setUserInfo] = useState<UserChannelInfo>(() => {
     const saved = localStorage.getItem('cf_user_info');
-    return saved ? JSON.parse(saved) : { niche: '', platform: 'Both', frequency: '3x/week', onboardingComplete: false };
+    return saved ? JSON.parse(saved) : { 
+      niche: '', 
+      platform: 'All', 
+      frequency: '3x/week', 
+      onboardingComplete: false,
+      socialAccounts: SOCIAL_ACCOUNTS
+    };
   });
   const [nicheAnalysis, setNicheAnalysis] = useState<NicheAnalysis | null>(() => {
     const saved = localStorage.getItem('cf_niche_analysis');
@@ -110,7 +116,7 @@ const App: React.FC = () => {
       const [analysis, strat, ideas] = await Promise.all([
         analyzeNiche(niche),
         generateStrategy(niche, userInfo.platform),
-        generateVideoConcepts(niche)
+        generateVideoConcepts(niche, userInfo.platform)
       ]);
       setNicheAnalysis(analysis);
       setStrategy(strat);
@@ -198,12 +204,25 @@ const App: React.FC = () => {
             <h1 className="text-4xl font-black text-white italic tracking-tighter uppercase leading-none">FORGE<span className="text-blue-500">AI</span></h1>
             <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.5em]">The Faceless Empire Builder</p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            {NICHES.map(n => (
-              <button key={n} onClick={() => setUserInfo({ ...userInfo, niche: n })} className={`px-4 py-4 rounded-2xl border text-[11px] font-black uppercase transition-all duration-300 ${userInfo.niche === n ? 'bg-blue-600 border-blue-500 text-white shadow-xl shadow-blue-900/30' : 'bg-slate-900/50 border-white/5 text-slate-500 hover:text-slate-300 hover:bg-slate-800'}`}>{n}</button>
-            ))}
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Select Platform</span>
+              <div className="grid grid-cols-3 gap-2">
+                {PLATFORMS.map(p => (
+                  <button key={p} onClick={() => setUserInfo({ ...userInfo, platform: p as any })} className={`px-3 py-3 rounded-xl border text-[10px] font-black uppercase transition-all ${userInfo.platform === p ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-900/50 border-white/5 text-slate-500 hover:text-slate-300'}`}>{p}</button>
+                ))}
+              </div>
+            </div>
+            <div className="space-y-2">
+              <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Select Niche</span>
+              <div className="grid grid-cols-2 gap-2">
+                {NICHES.map(n => (
+                  <button key={n} onClick={() => setUserInfo({ ...userInfo, niche: n })} className={`px-4 py-4 rounded-2xl border text-[11px] font-black uppercase transition-all duration-300 ${userInfo.niche === n ? 'bg-blue-600 border-blue-500 text-white shadow-xl shadow-blue-900/30' : 'bg-slate-900/50 border-white/5 text-slate-500 hover:text-slate-300 hover:bg-slate-800'}`}>{n}</button>
+                ))}
+              </div>
+            </div>
           </div>
-          <button onClick={() => handleInitialize(userInfo.niche)} disabled={!userInfo.niche || loading} className="w-full py-6 bg-blue-600 hover:bg-blue-500 text-white rounded-3xl font-black text-sm uppercase tracking-[0.3em] shadow-xl disabled:opacity-50 transition-all active:scale-95">{loading ? "LINKING NODE..." : "INITIALIZE STUDIO"}</button>
+          <button onClick={() => handleInitialize(userInfo.niche)} disabled={!userInfo.niche || loading} className="w-full py-6 bg-blue-600 hover:bg-blue-500 text-white rounded-3xl font-black text-sm uppercase tracking-[0.3em] shadow-xl disabled:opacity-50 transition-all active:scale-95">{loading ? "LINKING NODE..." : `INITIALIZE ${userInfo.platform.toUpperCase()} STUDIO`}</button>
         </div>
       </div>
     );
@@ -239,6 +258,20 @@ const App: React.FC = () => {
             <span className="text-[9px] font-black uppercase text-blue-500/60 tracking-widest">Active Cluster</span>
             <p className="font-bold text-white text-xs truncate mt-2">{userInfo.niche}</p>
           </div>
+          <div className="p-4 rounded-2xl bg-slate-800/50 border border-white/5 mt-4">
+            <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Linked Accounts</span>
+            <div className="mt-3 space-y-2">
+              <a href={userInfo.socialAccounts.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[10px] text-slate-400 hover:text-pink-400 transition-colors">
+                <span>📸</span> Instagram
+              </a>
+              <a href={userInfo.socialAccounts.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[10px] text-slate-400 hover:text-blue-400 transition-colors">
+                <span>📘</span> Facebook
+              </a>
+              <a href={userInfo.socialAccounts.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[10px] text-slate-400 hover:text-cyan-400 transition-colors">
+                <span>🎵</span> TikTok
+              </a>
+            </div>
+          </div>
         </div>
       </aside>
 
@@ -264,11 +297,18 @@ const App: React.FC = () => {
           <div className="max-w-7xl mx-auto space-y-12">
             <SectionHeader title="EMPIRE PULSE" subtitle="High-Frequency Growth Monitoring" />
             
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              <StatCard title="Total Network" value={1420} target={10000} color="blue" suffix=" Reach" />
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+              <StatCard title="Total Reach" value={1420} target={10000} color="blue" suffix="" />
               <StatCard title="Retention" value={68} target={100} color="emerald" suffix="%" />
               <StatCard title="CPM Avg" value={18.4} target={25} color="indigo" suffix="$" />
-              <StatCard title="Conversion" value={4.2} target={10} color="red" suffix="%" />
+              <StatCard title="Engagement" value={4.2} target={10} color="pink" suffix="%" />
+              <StatCard title="Views" value={12500} target={50000} color="cyan" suffix="" />
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <SocialCard platform="instagram" username="mogad85" url={SOCIAL_ACCOUNTS.instagram} color="pink" emoji="📸" />
+              <SocialCard platform="facebook" username="mogad85" url={SOCIAL_ACCOUNTS.facebook} color="blue" emoji="📘" />
+              <SocialCard platform="tiktok" username="@mogad85" url={SOCIAL_ACCOUNTS.tiktok} color="cyan" emoji="🎵" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -340,7 +380,9 @@ const App: React.FC = () => {
                   <button key={i} onClick={() => handleScriptRequest(c)} className={`w-full text-left glass-card p-6 rounded-[2rem] border group transition-all ${activeConcept?.title === c.title ? 'border-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.15)] bg-blue-500/5' : 'border-white/5'}`}>
                     <h4 className="text-xs font-black text-white group-hover:text-blue-500 uppercase tracking-tight leading-tight">{c.title}</h4>
                     <p className="text-[10px] text-slate-500 mt-3 line-clamp-2 leading-relaxed opacity-60 italic">{c.hook}</p>
-                    {/* Display Reference Counts for Grounded Concepts */}
+                    {c.platformNotes && (
+                      <p className="text-[9px] text-cyan-400 mt-2 opacity-70">{c.platformNotes}</p>
+                    )}
                     {c.sources && c.sources.length > 0 && (
                       <div className="mt-4 flex items-center gap-1">
                         <span className="text-[8px] font-black uppercase text-blue-500/50 bg-blue-500/10 px-2 py-0.5 rounded-full">
@@ -457,5 +499,33 @@ const VitalRow = ({ label, value, status }: any) => (
     <span className="text-[9px] font-black px-3 py-1 bg-blue-600/10 text-blue-400 rounded-lg border border-blue-500/20 uppercase tracking-widest shadow-inner">{status}</span>
   </div>
 );
+
+const SocialCard = ({ platform, username, url, color, emoji }: { platform: string; username: string; url: string; color: string; emoji: string }) => {
+  const colorMap: Record<string, string> = {
+    pink: 'from-pink-600/20 to-rose-600/10 border-pink-500/20',
+    blue: 'from-blue-600/20 to-indigo-600/10 border-blue-500/20',
+    cyan: 'from-cyan-600/20 to-teal-600/10 border-cyan-500/20'
+  };
+  const textColorMap: Record<string, string> = {
+    pink: 'text-pink-400',
+    blue: 'text-blue-400',
+    cyan: 'text-cyan-400'
+  };
+  
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`glass p-6 rounded-[2rem] border bg-gradient-to-br ${colorMap[color]} hover:scale-[1.02] transition-all group`}>
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-2xl">{emoji}</span>
+        <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest bg-slate-900/50 px-2 py-1 rounded-lg">LIVE</span>
+      </div>
+      <p className="font-black text-white text-sm uppercase">{platform}</p>
+      <p className={`text-xs font-bold ${textColorMap[color]} mt-1`}>{username}</p>
+      <div className="mt-4 flex items-center gap-2 text-[9px] font-black uppercase text-slate-500 group-hover:text-slate-300 transition-colors">
+        <span>View Profile</span>
+        <span>↗</span>
+      </div>
+    </a>
+  );
+};
 
 export default App;

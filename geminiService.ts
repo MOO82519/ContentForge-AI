@@ -1,6 +1,12 @@
 import { GoogleGenAI, Type, Modality, GenerateContentResponse } from "@google/genai";
 import { NicheAnalysis, StrategyPlan, VideoConcept, StoryboardScene, GroundingSource } from "./types";
 
+const SOCIAL_ACCOUNTS = {
+  instagram: 'https://www.instagram.com/mogad85',
+  facebook: 'https://www.facebook.com/share/1BHKzmZZji/',
+  tiktok: 'https://www.tiktok.com/@mogad85'
+};
+
 /**
  * Enhanced retry logic with exponential backoff and jitter for rate-limited requests.
  */
@@ -32,7 +38,14 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 3, baseDelay = 3000)
 const SYSTEM_INSTRUCTION = `You are ContentForge AI — the world's most advanced digital marketing strategist and viral content engineer.
 Your specialty is the 'Faceless Empire' framework: creating high-CPM, high-retention channels without showing a face.
 Output MUST be strict JSON matching the provided schema. No markdown wrapping, no chatter.
-Focus on psychological triggers, engagement hooks, and SEO optimization.`;
+Focus on psychological triggers, engagement hooks, and SEO optimization.
+
+LINKED SOCIAL ACCOUNTS:
+- Instagram: ${SOCIAL_ACCOUNTS.instagram}
+- Facebook: ${SOCIAL_ACCOUNTS.facebook}
+- TikTok: ${SOCIAL_ACCOUNTS.tiktok}
+
+When generating content strategies, adapt formats and hooks for each platform's unique algorithm and audience behavior.`;
 
 /**
  * Extracts grounding chunks from the response metadata.
@@ -266,12 +279,16 @@ export async function generateStrategy(niche: string, platform: string): Promise
   });
 }
 
-export async function generateVideoConcepts(niche: string): Promise<VideoConcept[]> {
+export async function generateVideoConcepts(niche: string, platform: string = 'All'): Promise<VideoConcept[]> {
   return withRetry(async () => {
     const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const platformContext = platform === 'All' 
+      ? 'across Instagram Reels, TikTok, YouTube Shorts, and Facebook Reels'
+      : `for ${platform}`;
+    
     const response = await ai.models.generateContent({
       model: 'gemini-3-pro-preview',
-      contents: `Engineer 5 viral faceless video concepts for niche: ${niche}`,
+      contents: `Engineer 5 viral faceless video concepts for niche: ${niche}. Optimize content ${platformContext}. Include platform-specific hooks and formats.`,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
         tools: [{ googleSearch: {} }],
@@ -285,6 +302,7 @@ export async function generateVideoConcepts(niche: string): Promise<VideoConcept
               hook: { type: Type.STRING },
               structure: { type: Type.STRING },
               visualDirection: { type: Type.STRING },
+              platformNotes: { type: Type.STRING, description: "Platform-specific adaptation notes" },
               seo: {
                 type: Type.OBJECT,
                 properties: {
