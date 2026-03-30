@@ -7,7 +7,7 @@ import {
   VideoConcept,
   StoryboardScene
 } from './types';
-import { NICHES, WORKFLOW } from './constants';
+import { NICHES, WORKFLOW, SOCIAL_MEDIA_LINKS } from './constants';
 import { 
   analyzeNiche, 
   generateStrategy, 
@@ -234,10 +234,44 @@ const App: React.FC = () => {
           ))}
         </nav>
         
-        <div className="p-8 border-t border-white/5 bg-slate-900/30">
+        <div className="p-8 border-t border-white/5 bg-slate-900/30 space-y-6">
           <div className="p-4 rounded-2xl bg-blue-600/5 border border-blue-500/10">
             <span className="text-[9px] font-black uppercase text-blue-500/60 tracking-widest">Active Cluster</span>
             <p className="font-bold text-white text-xs truncate mt-2">{userInfo.niche}</p>
+          </div>
+          
+          {/* Social Media Links */}
+          <div className="space-y-3">
+            <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Connect</p>
+            <div className="flex items-center justify-between gap-2">
+              <a 
+                href={SOCIAL_MEDIA_LINKS.instagram} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex-1 p-3 rounded-xl bg-gradient-to-br from-purple-600/10 to-pink-600/10 border border-purple-500/20 hover:border-purple-500/40 transition-all group flex items-center justify-center"
+                title="Instagram"
+              >
+                <span className="text-lg group-hover:scale-110 transition-transform">📷</span>
+              </a>
+              <a 
+                href={SOCIAL_MEDIA_LINKS.facebook} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex-1 p-3 rounded-xl bg-blue-600/10 border border-blue-500/20 hover:border-blue-500/40 transition-all group flex items-center justify-center"
+                title="Facebook"
+              >
+                <span className="text-lg group-hover:scale-110 transition-transform">👥</span>
+              </a>
+              <a 
+                href={SOCIAL_MEDIA_LINKS.tiktok} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex-1 p-3 rounded-xl bg-slate-600/10 border border-slate-500/20 hover:border-slate-400/40 transition-all group flex items-center justify-center"
+                title="TikTok"
+              >
+                <span className="text-lg group-hover:scale-110 transition-transform">🎵</span>
+              </a>
+            </div>
           </div>
         </div>
       </aside>
@@ -319,6 +353,59 @@ const App: React.FC = () => {
                       <span className="group-hover:text-blue-400 transition-colors italic">{t}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-10 pt-10 border-t border-white/5 space-y-4">
+                  <p className="text-[11px] text-slate-500 font-black uppercase tracking-widest">Social Channels</p>
+                  <div className="space-y-3">
+                    <a 
+                      href={SOCIAL_MEDIA_LINKS.instagram} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-4 p-4 glass-card rounded-2xl border border-white/5 hover:border-purple-500/30 hover:bg-gradient-to-r hover:from-purple-600/5 hover:to-pink-600/5 transition-all group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600/20 to-pink-600/20 border border-purple-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span className="text-xl">📷</span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-xs font-bold text-white">Instagram</p>
+                        <p className="text-[9px] text-slate-500 font-semibold">@mogad85</p>
+                      </div>
+                      <span className="text-slate-600 group-hover:text-purple-400 transition-colors">→</span>
+                    </a>
+                    
+                    <a 
+                      href={SOCIAL_MEDIA_LINKS.facebook} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-4 p-4 glass-card rounded-2xl border border-white/5 hover:border-blue-500/30 hover:bg-blue-600/5 transition-all group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span className="text-xl">👥</span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-xs font-bold text-white">Facebook</p>
+                        <p className="text-[9px] text-slate-500 font-semibold">Profile</p>
+                      </div>
+                      <span className="text-slate-600 group-hover:text-blue-400 transition-colors">→</span>
+                    </a>
+                    
+                    <a 
+                      href={SOCIAL_MEDIA_LINKS.tiktok} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-4 p-4 glass-card rounded-2xl border border-white/5 hover:border-slate-400/30 hover:bg-slate-600/5 transition-all group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-slate-600/20 border border-slate-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span className="text-xl">🎵</span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-xs font-bold text-white">TikTok</p>
+                        <p className="text-[9px] text-slate-500 font-semibold">@mogad85</p>
+                      </div>
+                      <span className="text-slate-600 group-hover:text-slate-400 transition-colors">→</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
