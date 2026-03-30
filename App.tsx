@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { 
-  ViewState, 
-  UserChannelInfo, 
-  NicheAnalysis, 
-  StrategyPlan, 
+import {
+  ViewState,
+  UserChannelInfo,
+  NicheAnalysis,
+  StrategyPlan,
   VideoConcept,
   StoryboardScene
 } from './types';
-import { NICHES, WORKFLOW } from './constants';
+import { NICHES, WORKFLOW, SOCIAL_MEDIA_LINKS } from './constants';
 import { 
   analyzeNiche, 
   generateStrategy, 
@@ -21,8 +21,12 @@ import {
 } from './geminiService';
 
 // --- Global Types Extensions ---
+interface AIStudio {
+  hasSelectedApiKey: () => Promise<boolean>;
+  openSelectKey: () => Promise<void>;
+}
+
 declare global {
-  // Use the pre-defined AIStudio type to avoid conflicts and modifier mismatches
   interface Window {
     readonly aistudio: AIStudio;
   }
@@ -234,10 +238,31 @@ const App: React.FC = () => {
           ))}
         </nav>
         
-        <div className="p-8 border-t border-white/5 bg-slate-900/30">
+        <div className="p-8 border-t border-white/5 bg-slate-900/30 space-y-6">
           <div className="p-4 rounded-2xl bg-blue-600/5 border border-blue-500/10">
             <span className="text-[9px] font-black uppercase text-blue-500/60 tracking-widest">Active Cluster</span>
             <p className="font-bold text-white text-xs truncate mt-2">{userInfo.niche}</p>
+          </div>
+          
+          <div className="space-y-3">
+            <span className="text-[9px] font-black uppercase text-slate-500/60 tracking-widest block">Social Hub</span>
+            {SOCIAL_MEDIA_LINKS.map((social, index) => (
+              <a
+                key={index}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-3 p-3 rounded-xl bg-slate-900/50 border border-white/5 hover:border-white/10 transition-all group hover:scale-105"
+              >
+                <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${social.color} flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all`}>
+                  <span className="text-sm">{social.icon}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-wide">{social.platform}</p>
+                  <p className="text-[11px] font-bold text-white truncate">{social.username}</p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </aside>
@@ -413,6 +438,108 @@ const App: React.FC = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {view === ViewState.Monetization && (
+          <div className="max-w-6xl mx-auto space-y-12 animate-fade">
+            <SectionHeader title="REVENUE HUB" subtitle="Multi-Platform Growth & Engagement Center" />
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {SOCIAL_MEDIA_LINKS.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass p-8 rounded-[3rem] border border-white/5 hover:border-white/10 space-y-6 flex flex-col relative overflow-hidden group transition-all hover:scale-105"
+                >
+                  <div className="absolute top-0 right-0 w-32 h-32 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <div className={`w-full h-full bg-gradient-to-br ${social.color} rounded-full blur-3xl`}></div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between relative z-10">
+                    <div className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${social.color} flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform`}>
+                      <span className="text-3xl">{social.icon}</span>
+                    </div>
+                    <div className="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.7)] animate-pulse"></div>
+                  </div>
+                  
+                  <div className="space-y-2 relative z-10">
+                    <h3 className="text-2xl font-black text-white italic tracking-tight">{social.platform}</h3>
+                    <p className="text-sm font-bold text-slate-400">{social.username}</p>
+                  </div>
+                  
+                  <div className="space-y-4 relative z-10 flex-1">
+                    <div className="p-4 glass-card rounded-2xl border border-white/5">
+                      <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Status</p>
+                      <p className="text-xs font-bold text-blue-400">Active & Growing</p>
+                    </div>
+                  </div>
+                  
+                  <div className="relative z-10">
+                    <div className="px-6 py-3 bg-white/5 hover:bg-white/10 rounded-2xl text-center transition-all border border-white/5 group-hover:border-white/10">
+                      <span className="text-[11px] font-black text-white uppercase tracking-widest">Visit Profile →</span>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+              <Card className="space-y-6">
+                <h3 className="text-sm font-black text-slate-500 uppercase tracking-widest">Cross-Platform Strategy</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-4 p-4 glass-card rounded-2xl border border-white/5">
+                    <div className="w-2 h-2 rounded-full bg-pink-600 mt-2 shadow-[0_0_8px_rgba(219,39,119,0.6)]"></div>
+                    <div>
+                      <p className="text-xs font-bold text-white">Instagram Reels</p>
+                      <p className="text-[10px] text-slate-500 mt-1">Short-form viral content, trending audio integration</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4 p-4 glass-card rounded-2xl border border-white/5">
+                    <div className="w-2 h-2 rounded-full bg-blue-600 mt-2 shadow-[0_0_8px_rgba(37,99,235,0.6)]"></div>
+                    <div>
+                      <p className="text-xs font-bold text-white">Facebook Watch</p>
+                      <p className="text-[10px] text-slate-500 mt-1">Long-form engagement, community building</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4 p-4 glass-card rounded-2xl border border-white/5">
+                    <div className="w-2 h-2 rounded-full bg-cyan-600 mt-2 shadow-[0_0_8px_rgba(8,145,178,0.6)]"></div>
+                    <div>
+                      <p className="text-xs font-bold text-white">TikTok Viral</p>
+                      <p className="text-[10px] text-slate-500 mt-1">Maximum reach potential, algorithm optimization</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="space-y-6">
+                <h3 className="text-sm font-black text-slate-500 uppercase tracking-widest">Engagement Metrics</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 glass-card rounded-2xl border border-white/5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Total Reach</p>
+                    <p className="text-2xl font-black text-white italic">2.4K+</p>
+                  </div>
+                  <div className="p-4 glass-card rounded-2xl border border-white/5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Avg. Engagement</p>
+                    <p className="text-2xl font-black text-white italic">8.5%</p>
+                  </div>
+                  <div className="p-4 glass-card rounded-2xl border border-white/5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Growth Rate</p>
+                    <p className="text-2xl font-black text-emerald-400 italic">+12%</p>
+                  </div>
+                  <div className="p-4 glass-card rounded-2xl border border-white/5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Content Score</p>
+                    <p className="text-2xl font-black text-blue-400 italic">A+</p>
+                  </div>
+                </div>
+                <div className="p-5 glass-card rounded-2xl border border-blue-500/20 bg-blue-500/5">
+                  <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-2">📈 Next Milestone</p>
+                  <p className="text-xs font-bold text-white">10K combined followers across all platforms</p>
+                </div>
+              </Card>
             </div>
           </div>
         )}

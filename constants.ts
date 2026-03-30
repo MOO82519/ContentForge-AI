@@ -21,3 +21,27 @@ export const WORKFLOW = [
 
 export const PLATFORMS = ['YouTube', 'Facebook', 'Both'];
 export const FREQUENCIES = ['1x/week', '3x/week', 'Daily'];
+
+export const SOCIAL_MEDIA_LINKS = [
+  {
+    platform: 'Instagram',
+    username: '@mogad85',
+    url: 'https://www.instagram.com/mogad85?igsh=MXVkN3lzNzJjMzJ6Mw%3D%3D&utm_source=qr',
+    icon: '📷',
+    color: 'from-pink-600 to-purple-600'
+  },
+  {
+    platform: 'Facebook',
+    username: 'mogad85',
+    url: 'https://www.facebook.com/share/1BHKzmZZji/?mibextid=wwXIfr',
+    icon: '👥',
+    color: 'from-blue-600 to-blue-700'
+  },
+  {
+    platform: 'TikTok',
+    username: '@mogad85',
+    url: 'https://www.tiktok.com/@mogad85?_r=1&_t=ZS-956f869ZyOP',
+    icon: '🎵',
+    color: 'from-cyan-600 to-pink-600'
+  }
+];
